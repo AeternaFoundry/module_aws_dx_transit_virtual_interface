@@ -58,6 +58,18 @@ output "dx_transit_virtual_interfaces_name" {
   description = "Map of name values across all dx_transit_virtual_interfaces, keyed the same as var.dx_transit_virtual_interfaces"
   value       = { for k, v in aws_dx_transit_virtual_interface.dx_transit_virtual_interfaces : k => v.name if v.name != null && length(v.name) > 0 }
 }
+output "dx_transit_virtual_interfaces_prefix_pool_allocated_count_ipv4" {
+  description = "Map of prefix_pool_allocated_count_ipv4 values across all dx_transit_virtual_interfaces, keyed the same as var.dx_transit_virtual_interfaces"
+  value       = { for k, v in aws_dx_transit_virtual_interface.dx_transit_virtual_interfaces : k => v.prefix_pool_allocated_count_ipv4 if v.prefix_pool_allocated_count_ipv4 != null }
+}
+output "dx_transit_virtual_interfaces_prefix_pool_allocated_count_ipv6" {
+  description = "Map of prefix_pool_allocated_count_ipv6 values across all dx_transit_virtual_interfaces, keyed the same as var.dx_transit_virtual_interfaces"
+  value       = { for k, v in aws_dx_transit_virtual_interface.dx_transit_virtual_interfaces : k => v.prefix_pool_allocated_count_ipv6 if v.prefix_pool_allocated_count_ipv6 != null }
+}
+output "dx_transit_virtual_interfaces_rate_limit" {
+  description = "Map of rate_limit values across all dx_transit_virtual_interfaces, keyed the same as var.dx_transit_virtual_interfaces"
+  value       = { for k, v in aws_dx_transit_virtual_interface.dx_transit_virtual_interfaces : k => v.rate_limit if v.rate_limit != null && length(v.rate_limit) > 0 }
+}
 output "dx_transit_virtual_interfaces_region" {
   description = "Map of region values across all dx_transit_virtual_interfaces, keyed the same as var.dx_transit_virtual_interfaces"
   value       = { for k, v in aws_dx_transit_virtual_interface.dx_transit_virtual_interfaces : k => v.region if v.region != null && length(v.region) > 0 }
