@@ -21,6 +21,10 @@ Optional:
     - sitelink_enabled
     - tags
     - tags_all
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -29,19 +33,24 @@ EOT
     dx_gateway_id                    = string
     name                             = string
     vlan                             = number
-    sitelink_enabled                 = optional(bool)
-    region                           = optional(string)
-    rate_limit                       = optional(string)
-    prefix_pool_allocated_count_ipv6 = optional(number)
-    prefix_pool_allocated_count_ipv4 = optional(number)
+    amazon_address                   = optional(string)
+    bgp_asn                          = optional(number)
+    bgp_asn_long                     = optional(string)
     bgp_auth_key                     = optional(string)
     customer_address                 = optional(string)
-    tags                             = optional(map(string))
-    bgp_asn_long                     = optional(string)
-    bgp_asn                          = optional(number)
-    amazon_address                   = optional(string)
     mtu                              = optional(number)
+    prefix_pool_allocated_count_ipv4 = optional(number)
+    prefix_pool_allocated_count_ipv6 = optional(number)
+    rate_limit                       = optional(string)
+    region                           = optional(string)
+    sitelink_enabled                 = optional(bool)
+    tags                             = optional(map(string))
     tags_all                         = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

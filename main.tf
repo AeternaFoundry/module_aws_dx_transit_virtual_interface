@@ -6,18 +6,27 @@ resource "aws_dx_transit_virtual_interface" "dx_transit_virtual_interfaces" {
   dx_gateway_id                    = each.value.dx_gateway_id
   name                             = each.value.name
   vlan                             = each.value.vlan
-  sitelink_enabled                 = each.value.sitelink_enabled
-  region                           = each.value.region
-  rate_limit                       = each.value.rate_limit
-  prefix_pool_allocated_count_ipv6 = each.value.prefix_pool_allocated_count_ipv6
-  prefix_pool_allocated_count_ipv4 = each.value.prefix_pool_allocated_count_ipv4
+  amazon_address                   = each.value.amazon_address
+  bgp_asn                          = each.value.bgp_asn
+  bgp_asn_long                     = each.value.bgp_asn_long
   bgp_auth_key                     = each.value.bgp_auth_key
   customer_address                 = each.value.customer_address
-  tags                             = each.value.tags
-  bgp_asn_long                     = each.value.bgp_asn_long
-  bgp_asn                          = each.value.bgp_asn
-  amazon_address                   = each.value.amazon_address
   mtu                              = each.value.mtu
+  prefix_pool_allocated_count_ipv4 = each.value.prefix_pool_allocated_count_ipv4
+  prefix_pool_allocated_count_ipv6 = each.value.prefix_pool_allocated_count_ipv6
+  rate_limit                       = each.value.rate_limit
+  region                           = each.value.region
+  sitelink_enabled                 = each.value.sitelink_enabled
+  tags                             = each.value.tags
   tags_all                         = each.value.tags_all
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
